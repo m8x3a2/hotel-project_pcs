@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Гостиница</string>
+    <string name="login">Войти</string>
+    <string name="email">Email</string>
+    <string name="password">Пароль</string>
+    <string name="bookings">Бронирования</string>
+    <string name="analytics">Аналитика</string>
+    <string name="rooms">Номера</string>
+    <string name="users">Пользователи</string>
+    <string name="audit">Аудит</string>
+    <string name="logout">Выйти</string>
+</resources>
