@@ -2,7 +2,9 @@ package ru.mirea.hotel.android.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Window;
 import android.view.WindowManager;
+import ru.mirea.hotel.android.BuildConfig;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -23,7 +25,7 @@ import ru.mirea.hotel.android.net.ApiProvider;
 /**
  * Базовая Activity экранов Гостиница.
  *
- * <p>FLAG_SECURE блокирует screenshots и preview в Recent Apps для экранов с
+ * <p>В release FLAG_SECURE блокирует снимки и предпросмотр экранов с
  * персональными данными. Здесь же обрабатываются ошибки Retrofit
  * ошибок, чтобы Activity не показывали пользователю сырые HTTP/Java детали.</p>
  */
@@ -32,7 +34,13 @@ public abstract class SecureActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle state) {
         super.onCreate(state);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        protectWindow(getWindow());
+    }
+
+    protected static void protectWindow(Window window) {
+        if (!BuildConfig.DEBUG) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
     }
 
     @Override public void setContentView(int layout) {

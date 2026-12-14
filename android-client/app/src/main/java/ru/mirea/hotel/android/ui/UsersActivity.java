@@ -204,7 +204,7 @@ public final class UsersActivity extends SecureActivity {
                 .setMessage(result.user.email + "\n\n" + result.temporaryPassword
                         + "\n\nПароль показывается один раз. Передайте его пользователю лично.")
                 .setCancelable(false).setPositiveButton("Готово", null).create();
-        dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        protectWindow(dialog.getWindow());
         dialog.show();
         ((TextView) dialog.findViewById(android.R.id.message)).setTextIsSelectable(true);
     }
